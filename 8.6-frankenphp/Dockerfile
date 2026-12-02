@@ -22,11 +22,10 @@ ENV COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_NO_INTERACTION=1 COMPOSER_CACHE_DIR="/tm
 ENV PHP_INI_SCAN_DIR=":$PHP_INI_DIR/app.conf.d"
 
 # PHP 8.6 removed internal C APIs (XtOffsetOf, zval_dtor, INI_STR/INT/FLT, ...). Until PECL releases
-# support 8.6: apcu (5.1.29 release commit, not on PECL), igbinary and imagick are built from pinned
-# upstream commits, amqp from the sctr/php-amqp fork (php-8.6-support branch, pending upstream),
-# redis by scripts/install-phpredis.sh, and protobuf and grpc are left out because no upstream code
-# compiles on 8.6 yet.
-ENV EXTENSIONS="sctr/php-amqp@7a4318b41915d8957ab207de43783d94db25aa25 krakjoe/apcu@66300e28647c16fef7672a5add532f4262b23a75 ast bcmath exif ffi gd gettext gmp igbinary/igbinary@2b1f5d62e3037b07c2a46499ac32091cdb41fb40 Imagick/imagick@55ed2e9fda264395636a2e27e51f31673f5566ab intl maxminddb mbstring mongodb opcache pcntl pdo_mysql pdo_pgsql sockets sysvmsg sysvsem sysvshm uuid xsl zip opentelemetry zstd symfony/php-ext-deepclone@v0.8.13"
+# support 8.6: amqp (upstream latest, unreleased), apcu (5.1.29 release commit, not on PECL),
+# igbinary and imagick are built from pinned upstream commits, redis by scripts/install-phpredis.sh,
+# and protobuf and grpc are left out because no release compiles on 8.6 yet.
+ENV EXTENSIONS="php-amqp/php-amqp@eb06eb6331ed19aa803c987695a2938be4a2ca25 krakjoe/apcu@66300e28647c16fef7672a5add532f4262b23a75 ast bcmath exif ffi gd gettext gmp igbinary/igbinary@938c05d3eb953663b20f4bcc7ca5b4cafb249b52 Imagick/imagick@55ed2e9fda264395636a2e27e51f31673f5566ab intl maxminddb mbstring mongodb opcache pcntl pdo_mysql pdo_pgsql sockets sysvmsg sysvsem sysvshm uuid xsl zip opentelemetry zstd symfony/php-ext-deepclone@v0.8.13"
 
 WORKDIR /app
 

@@ -10,7 +10,7 @@ RUN /tmp/build-libvips.sh ${VIPS_VERSION}
 # -----------------------------------------------------
 # FrankenPHP
 #------------------------------------------------------
-FROM dunglas/frankenphp:1.13.6-php8.5-trixie
+FROM dunglas/frankenphp:1.14.1-php8.5-trixie
 
 ARG PORT=9001
 

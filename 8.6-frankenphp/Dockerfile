@@ -1,4 +1,4 @@
-ARG FRANKENPHP_VERSION=1.14.0
+ARG FRANKENPHP_VERSION=1.14.1
 ARG PHP_VERSION=8.6.0
 
 # -----------------------------------------------------

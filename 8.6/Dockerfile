@@ -78,7 +78,7 @@ RUN /tmp/install-libvips.sh ${VIPS_VERSION} && rm /tmp/install-libvips.sh
 # Install PHP extensions
 RUN set -eux; install-php-extensions $EXTENSIONS
 
-ARG PHPREDIS_REF=623e8db5a39657ba7218ceea81ab8338d248b036
+ARG PHPREDIS_REF=1d24ea8d04bccfc46550f59afc80cb529337ec00
 COPY --chmod=755 scripts/install-phpredis.sh /tmp/install-phpredis.sh
 RUN /tmp/install-phpredis.sh ${PHPREDIS_REF} && rm /tmp/install-phpredis.sh
 

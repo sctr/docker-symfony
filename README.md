@@ -38,7 +38,7 @@ Architecture-specific tags are also available: `8.4-amd64`, `8.4-arm64`, etc.
 
 - **Web Servers:** Caddy with custom modules (rate limiting, Redis storage, JWT auth) or FrankenPHP
 - **Process Management:** Supervisor for multi-process orchestration
-- **Image Processing:** ImageMagick 7, libvips 8.18, jpegoptim, optipng, pngquant, gifsicle, webp
+- **Image Processing:** ImageMagick 7, libvips 8.19, jpegoptim, optipng, pngquant, gifsicle, webp
 - **PHP Extensions:** amqp, apcu, bcmath, gd, imagick, intl, mongodb, opcache, pdo_mysql, pdo_pgsql, redis, uuid, and more
 
 ## Usage
@@ -64,7 +64,7 @@ for downstream extension builds, and their existing PHP extensions. Removing fil
 inherited from a base image does not reclaim its layers; removing that toolchain or
 the original FrankenPHP binary requires a different runtime base.
 
-`8.5` and `8.5-frankenphp` build libvips 8.18.7 in a separate `debian:trixie-slim` stage
+`8.5` and `8.5-frankenphp` build libvips 8.19.0 in a separate `debian:trixie-slim` stage
 (`scripts/build-libvips.sh`), so it compiles in parallel with the PHP extensions and stays
 cached when only the PHP base image changes. The final image copies `/usr/local` from that
 stage and installs only the runtime packages the stage recorded. The 8.6 and legacy

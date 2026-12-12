@@ -6,7 +6,7 @@ ARG PHP_VERSION=8.6.0
 # @see https://github.com/dooman87/imagemagick-docker/blob/main/Dockerfile.bookworm
 # -----------------------------------------------------
 FROM debian:trixie-slim AS libvips
-ARG VIPS_VERSION=8.18.7
+ARG VIPS_VERSION=8.19.0
 COPY --chmod=755 scripts/build-libvips.sh /tmp/build-libvips.sh
 RUN /tmp/build-libvips.sh ${VIPS_VERSION}
 

@@ -62,9 +62,8 @@ PHP_INI_SCAN_DIR=":$PHP_INI_DIR/app.conf.d"  # PHP config scan directory
 
 Note: `grpc` is no longer included in the 8.5 and 8.6 images.
 
-PHP 8.6 images: `protobuf` is excluded (no release compiles on 8.6 yet); `amqp` (unreleased upstream
-`latest`), `apcu`, `igbinary` and `imagick` are built from pinned upstream commits and `redis` via
-`scripts/install-phpredis.sh`.
+PHP 8.6 images: `protobuf` is excluded (no release compiles on 8.6 yet); `apcu`, `igbinary` and
+`imagick` are built from pinned upstream commits and `redis` via `scripts/install-phpredis.sh`.
 `mbstring` is in `EXTENSIONS` because the official PHP 8.6 images no longer compile it in.
 See the README's "PHP 8.6 images" section.
 

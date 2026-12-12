@@ -28,7 +28,7 @@ RUN CGO_ENABLED=1 \
     #caddy-jwt 1.5.0
     --with github.com/ggicci/caddy-jwt@0498af71d3348ea563103d6c9afb24f67b072020 \
     --with github.com/mholt/caddy-ratelimit@v0.1.0 \
-    --with github.com/pberkel/caddy-storage-redis@v1.7.0
+    --with github.com/pberkel/caddy-storage-redis@v1.9.0
 
 # -----------------------------------------------------
 # FrankenPHP

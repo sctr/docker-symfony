@@ -12,7 +12,7 @@ ARG TARGETARCH
 
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH xcaddy build \
     --with github.com/ueffel/caddy-brotli \
-    --with github.com/ggicci/caddy-jwt@28e0de3db362a787564352ec22e97aa743a371f3 #1.2.0
+    --with github.com/ggicci/caddy-jwt@0498af71d3348ea563103d6c9afb24f67b072020 #1.5.0
 
 # -----------------------------------------------------
 # libvips (built apart from PHP so it caches and compiles in parallel)

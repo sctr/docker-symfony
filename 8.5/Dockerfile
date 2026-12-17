@@ -1,4 +1,4 @@
-ARG PHP_VERSION=8.5.13
+ARG PHP_VERSION=8.5.14
 ARG CADDY_VERSION=2
 
 # -----------------------------------------------------

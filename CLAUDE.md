@@ -65,6 +65,9 @@ Note: `grpc` is no longer included in the 8.5 and 8.6 images.
 PHP 8.6 images: `protobuf` is excluded (no release compiles on 8.6 yet); `igbinary` and `imagick`
 are built from pinned upstream commits and `redis` via `scripts/install-phpredis.sh`.
 `mbstring` is in `EXTENSIONS` because the official PHP 8.6 images no longer compile it in.
+The 8.6 images use `mlocati/install-php-extensions` (pinned `INSTALL_PHP_EXTENSIONS_VERSION`), the PHP
+rewrite of `docker-php-extension-installer`, which builds PECL extensions without PEAR (the 8.6 base
+images don't ship it); pinned GitHub sources use its `gh:vendor/repo@ref` syntax.
 See the README's "PHP 8.6 images" section.
 
 ## CI/CD

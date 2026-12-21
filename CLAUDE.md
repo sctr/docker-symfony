@@ -65,6 +65,9 @@ Note: `grpc` is no longer included in the 8.5 and 8.6 images.
 PHP 8.6 images: `protobuf` is excluded (no release compiles on 8.6 yet); `apcu`, `igbinary` and
 `imagick` are built from pinned upstream commits and `redis` via `scripts/install-phpredis.sh`.
 `mbstring` is in `EXTENSIONS` because the official PHP 8.6 images no longer compile it in.
+PEAR is installed before `install-php-extensions` by `scripts/install-pear.sh` (pinned
+`pear/pearweb_phars` commit and SHA-256), because the 8.6 base images don't ship it and pear.php.net
+no longer serves the installer.
 See the README's "PHP 8.6 images" section.
 
 ## CI/CD

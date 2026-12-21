@@ -75,6 +75,13 @@ ENV PKG_CONFIG_PATH="/usr/local/lib/pkgconfig"
 COPY --chmod=755 scripts/install-libvips.sh /tmp/install-libvips.sh
 RUN /tmp/install-libvips.sh ${VIPS_VERSION} && rm /tmp/install-libvips.sh
 
+# The PHP 8.6 base images no longer ship PEAR, and pear.php.net stopped serving its installer:
+# install PEAR from the PEAR project's GitHub phars so install-php-extensions finds pecl.
+ARG PEAR_PHARS_REF=72aa5f771f56aaf826641b21159453f993e44450
+ARG PEAR_INSTALLER_SHA256=a71349da29f1a6e3f0792695b167e582375a93c70c0e9d35e7c4675697c5f039
+COPY --chmod=755 scripts/install-pear.sh /tmp/install-pear.sh
+RUN /tmp/install-pear.sh ${PEAR_PHARS_REF} ${PEAR_INSTALLER_SHA256} && rm /tmp/install-pear.sh
+
 # Install PHP extensions
 RUN set -eux; install-php-extensions $EXTENSIONS
 

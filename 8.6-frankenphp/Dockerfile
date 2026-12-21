@@ -1,5 +1,5 @@
-ARG FRANKENPHP_VERSION=1.14.1
-ARG PHP_VERSION=8.6.0
+ARG FRANKENPHP_VERSION=1.14.2
+ARG PHP_VERSION=8.6.1
 
 # -----------------------------------------------------
 # libvips (built apart from PHP so it caches and compiles in parallel)

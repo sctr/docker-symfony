@@ -99,8 +99,7 @@ They mirror the 8.5 images (same ini files, entrypoints and Caddy modules), exce
 - **Extensions:** PHP 8.6 removed internal C APIs (`XtOffsetOf()`, `zval_dtor()`, `INI_STR/INT/FLT`,
   `zval_is_true()`, the `php_verror()` `param` argument), and several PECL extensions have no
   8.6-compatible release yet. Until they do:
-  - `apcu` (5.1.29 release commit, not yet on PECL), `igbinary` and `imagick` are built from pinned
-    upstream commits listed in `EXTENSIONS`;
+  - `igbinary` and `imagick` are built from pinned upstream commits listed in `EXTENSIONS`;
   - `redis` is built from a pinned phpredis commit by `scripts/install-phpredis.sh` (`PHPREDIS_REF`),
     because its GitHub source lacks the `liblzf` submodule that `install-php-extensions` needs;
   - **`protobuf` is not included**: no protobuf release compiles on PHP 8.6 yet (the fix is on

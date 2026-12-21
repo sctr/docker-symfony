@@ -25,7 +25,7 @@ ENV PHP_INI_SCAN_DIR=":$PHP_INI_DIR/app.conf.d"
 # support 8.6: apcu (5.1.29 release commit, not on PECL), igbinary and imagick are built from
 # pinned upstream commits, redis by scripts/install-phpredis.sh,
 # and protobuf and grpc are left out because no release compiles on 8.6 yet.
-ENV EXTENSIONS="amqp krakjoe/apcu@66300e28647c16fef7672a5add532f4262b23a75 ast bcmath exif ffi gd gettext gmp igbinary/igbinary@938c05d3eb953663b20f4bcc7ca5b4cafb249b52 Imagick/imagick@55ed2e9fda264395636a2e27e51f31673f5566ab intl maxminddb mbstring mongodb opcache pcntl pdo_mysql pdo_pgsql sockets sysvmsg sysvsem sysvshm uuid xsl zip opentelemetry zstd symfony/php-ext-deepclone@v0.8.14"
+ENV EXTENSIONS="amqp gh:krakjoe/apcu@66300e28647c16fef7672a5add532f4262b23a75 ast bcmath exif ffi gd gettext gmp gh:igbinary/igbinary@938c05d3eb953663b20f4bcc7ca5b4cafb249b52 gh:Imagick/imagick@55ed2e9fda264395636a2e27e51f31673f5566ab intl maxminddb mbstring mongodb opcache pcntl pdo_mysql pdo_pgsql sockets sysvmsg sysvsem sysvshm uuid xsl zip opentelemetry zstd gh:symfony/php-ext-deepclone@v0.8.14"
 
 WORKDIR /app
 
@@ -54,12 +54,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm webp_*.deb \
 	&& rm -rf /var/lib/apt/lists/*
 
-# The PHP 8.6 base images no longer ship PEAR, and pear.php.net stopped serving its installer:
-# install PEAR from the PEAR project's GitHub phars so install-php-extensions finds pecl.
-ARG PEAR_PHARS_REF=72aa5f771f56aaf826641b21159453f993e44450
-ARG PEAR_INSTALLER_SHA256=a71349da29f1a6e3f0792695b167e582375a93c70c0e9d35e7c4675697c5f039
-COPY --chmod=755 scripts/install-pear.sh /tmp/install-pear.sh
-RUN /tmp/install-pear.sh ${PEAR_PHARS_REF} ${PEAR_INSTALLER_SHA256} && rm /tmp/install-pear.sh
+# Replace the base image's docker-php-extension-installer with its PHP rewrite, install-php-extensions
+# (https://github.com/mlocati/install-php-extensions): it builds PECL extensions without PEAR, which
+# the PHP 8.6 base images no longer ship.
+ARG INSTALL_PHP_EXTENSIONS_VERSION=0.13.1
+ADD --chmod=0755 https://github.com/mlocati/install-php-extensions/releases/download/${INSTALL_PHP_EXTENSIONS_VERSION}/install-php-extensions /usr/local/bin/install-php-extensions
 
 # Install PHP extensions
 RUN set -eux; install-php-extensions $EXTENSIONS

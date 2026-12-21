@@ -110,12 +110,14 @@ They mirror the 8.5 images (same ini files, entrypoints and Caddy modules), exce
   Switch back to the PECL releases, and restore `protobuf`, once
   releases support 8.6.
 
-- **PEAR is installed from GitHub:** the official PHP 8.6 images no longer ship PEAR, so
-  `install-php-extensions` downloads its installer from pear.php.net, which stopped serving it in
-  December 2026. `scripts/install-pear.sh` installs PEAR first from a pinned commit of the PEAR
-  project's [pear/pearweb_phars](https://github.com/pear/pearweb_phars) repository
-  (`PEAR_PHARS_REF`), checking the installer's SHA-256 (`PEAR_INSTALLER_SHA256`).
-  `install-php-extensions` then finds `pecl` and skips its own download.
+- **Extension installer:** the 8.6 images use
+  [mlocati/install-php-extensions](https://github.com/mlocati/install-php-extensions), the PHP
+  rewrite of `docker-php-extension-installer`, pinned with `INSTALL_PHP_EXTENSIONS_VERSION`. The
+  official PHP 8.6 images no longer ship PEAR, which the old installer needs for PECL extensions
+  (and pear.php.net stopped serving its installer in December 2026); the new one downloads and
+  builds PECL extensions without PEAR. `8.6-frankenphp` and `8.6-www` replace the
+  `docker-php-extension-installer` bundled in the FrankenPHP base image. Pinned GitHub sources in
+  `EXTENSIONS` use its `gh:vendor/repo@ref` syntax.
 
 - **`mbstring` is in `EXTENSIONS`:** the official PHP 8.6 images no longer compile it in
   ([docker-library/php#1654](https://github.com/docker-library/php/pull/1654)). It keeps the

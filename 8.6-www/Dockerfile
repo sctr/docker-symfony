@@ -42,9 +42,8 @@ ENV COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_NO_INTERACTION=1 COMPOSER_CACHE_DIR="/tm
 ENV PHP_INI_SCAN_DIR=":$PHP_INI_DIR/app.conf.d"
 
 # PHP 8.6 removed internal C APIs (XtOffsetOf, zval_dtor, INI_STR/INT/FLT, ...). Until PECL releases
-# support 8.6: igbinary and imagick are built from pinned upstream commits, redis by
-# scripts/install-phpredis.sh,
-# and protobuf and grpc are left out because no release compiles on 8.6 yet.
+# support 8.6: igbinary and imagick are built from pinned upstream commits, and protobuf and grpc
+# are left out because no release compiles on 8.6 yet.
 ENV EXTENSIONS="amqp apcu ast bcmath exif gd gettext gmp gh:igbinary/igbinary@938c05d3eb953663b20f4bcc7ca5b4cafb249b52 gh:Imagick/imagick@55ed2e9fda264395636a2e27e51f31673f5566ab intl mbstring opcache pcntl mongodb sockets sysvmsg sysvsem sysvshm uuid xsl zip opentelemetry zstd gh:symfony/php-ext-deepclone@v0.8.14"
 
 WORKDIR /app
@@ -83,9 +82,9 @@ ADD --chmod=0755 https://github.com/mlocati/install-php-extensions/releases/down
 # Install PHP extensions
 RUN set -eux; install-php-extensions $EXTENSIONS
 
-ARG PHPREDIS_REF=5b37edb9980cdfa61ac048fa4b858aab4a3a3d24
-COPY --chmod=755 scripts/install-phpredis.sh /tmp/install-phpredis.sh
-RUN /tmp/install-phpredis.sh ${PHPREDIS_REF} && rm /tmp/install-phpredis.sh
+# redis (PECL 6.4.0) supports PHP 8.6, but install-php-extensions doesn't list 8.6 for it yet: force only
+# this extension. It runs after EXTENSIONS so redis is built with igbinary support (and lzf, zstd, lz4).
+RUN set -eux; install-php-extensions --unsupported-extensions=force redis
 
 # Keep frequently changing binaries and startup code after dependency installation.
 COPY --from=builder /usr/local/bin/frankenphp /usr/local/bin/frankenphp

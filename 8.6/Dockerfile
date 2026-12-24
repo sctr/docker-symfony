@@ -30,7 +30,7 @@ ENV PHP_INI_SCAN_DIR=":$PHP_INI_DIR/app.conf.d"
 # PHP 8.6 removed internal C APIs (XtOffsetOf, zval_dtor, INI_STR/INT/FLT, ...). Until PECL releases
 # support 8.6: igbinary and imagick are built from pinned upstream commits, and protobuf and grpc
 # are left out because no release compiles on 8.6 yet.
-ENV EXTENSIONS="amqp apcu ast bcmath exif ffi gd gettext gmp gh:igbinary/igbinary@938c05d3eb953663b20f4bcc7ca5b4cafb249b52 gh:Imagick/imagick@55ed2e9fda264395636a2e27e51f31673f5566ab intl maxminddb mbstring mongodb opcache pcntl pdo_mysql pdo_pgsql sockets sysvmsg sysvsem sysvshm uuid xsl zip opentelemetry zstd gh:symfony/php-ext-deepclone@v0.8.14"
+ENV EXTENSIONS="amqp apcu ast bcmath exif ffi gd gettext gmp gh:igbinary/igbinary@938c05d3eb953663b20f4bcc7ca5b4cafb249b52 gh:Imagick/imagick@55ed2e9fda264395636a2e27e51f31673f5566ab intl maxminddb mbstring mongodb opcache pcntl pdo_mysql pdo_pgsql redis sockets sysvmsg sysvsem sysvshm uuid xsl zip opentelemetry zstd gh:symfony/php-ext-deepclone@v0.8.14"
 
 WORKDIR /app
 
@@ -79,10 +79,6 @@ RUN /tmp/install-libvips.sh ${VIPS_VERSION} && rm /tmp/install-libvips.sh
 
 # Install PHP extensions
 RUN set -eux; install-php-extensions $EXTENSIONS
-
-# redis (PECL 6.4.0) supports PHP 8.6, but install-php-extensions doesn't list 8.6 for it yet: force only
-# this extension. It runs after EXTENSIONS so redis is built with igbinary support (and lzf, zstd, lz4).
-RUN set -eux; install-php-extensions --unsupported-extensions=force redis
 
 # Keep frequently changing binaries after dependency installation.
 COPY --from=builder /usr/bin/caddy /usr/local/bin/caddy

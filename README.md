@@ -100,9 +100,6 @@ They mirror the 8.5 images (same ini files, entrypoints and Caddy modules), exce
   `zval_is_true()`, the `php_verror()` `param` argument), and several PECL extensions have no
   8.6-compatible release yet. Until they do:
   - `igbinary` and `imagick` are built from pinned upstream commits listed in `EXTENSIONS`;
-  - `redis` (PECL 6.4.0, which supports PHP 8.6) is installed in its own step with
-    `--unsupported-extensions=force`, because `install-php-extensions` doesn't list PHP 8.6 for it
-    yet. It runs after `EXTENSIONS`, so it's built with igbinary, lzf, zstd and lz4 support;
   - **`protobuf` is not included**: no protobuf release compiles on PHP 8.6 yet (the fix is on
     protobuf's main branch, expected in 5.38.0). (`grpc` is not
     included either; it was also removed from the 8.5 images.)

@@ -76,7 +76,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Replace the base image's docker-php-extension-installer with its PHP rewrite, install-php-extensions
 # (https://github.com/mlocati/install-php-extensions): it builds PECL extensions without PEAR, which
 # the PHP 8.6 base images no longer ship.
-ARG INSTALL_PHP_EXTENSIONS_VERSION=0.13.1
+ARG INSTALL_PHP_EXTENSIONS_VERSION=0.14.1
 ADD --chmod=0755 https://github.com/mlocati/install-php-extensions/releases/download/${INSTALL_PHP_EXTENSIONS_VERSION}/install-php-extensions /usr/local/bin/install-php-extensions
 
 # Install PHP extensions

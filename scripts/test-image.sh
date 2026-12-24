@@ -6,8 +6,7 @@ docker run --rm --network none --read-only "$1" php -v
 
 docker run --rm --network none --read-only --tmpfs /tmp:exec --entrypoint sh "$1" -eu -c '
     php -r '\''
-        // redis is installed in a separate step on PHP 8.6.
-        foreach ([...explode(" ", getenv("EXTENSIONS")), "redis"] as $extension) {
+        foreach (explode(" ", getenv("EXTENSIONS")) as $extension) {
             // GitHub sources: "vendor/php-ext-name@ref" or "vendor/php-name@ref" loads as "name";
             // PECL version pins: "name-1.2.3" loads as "name".
             $extension = preg_replace("~^.*/(php-ext-|php-)?|@.*$|-[0-9][^/]*$~", "", $extension);

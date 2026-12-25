@@ -1,5 +1,5 @@
 ARG CADDY_VERSION=2.11
-ARG FRANKENPHP_VERSION=1.14.2
+ARG FRANKENPHP_VERSION=1.14.3
 ARG PHP_VERSION=8.6.1
 
 FROM caddy:${CADDY_VERSION}-builder AS caddy-builder
@@ -73,9 +73,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm webp_*.deb \
 	&& rm -rf /var/lib/apt/lists/*
 
-# Replace the base image's docker-php-extension-installer with its PHP rewrite, install-php-extensions
-# (https://github.com/mlocati/install-php-extensions): it builds PECL extensions without PEAR, which
-# the PHP 8.6 base images no longer ship.
+# Pin install-php-extensions (https://github.com/mlocati/install-php-extensions): the base image
+# bundles the version that was the latest when FrankenPHP built it.
 ARG INSTALL_PHP_EXTENSIONS_VERSION=0.14.1
 ADD --chmod=0755 https://github.com/mlocati/install-php-extensions/releases/download/${INSTALL_PHP_EXTENSIONS_VERSION}/install-php-extensions /usr/local/bin/install-php-extensions
 

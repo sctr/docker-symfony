@@ -112,9 +112,10 @@ They mirror the 8.5 images (same ini files, entrypoints and Caddy modules), exce
   rewrite of `docker-php-extension-installer`, pinned with `INSTALL_PHP_EXTENSIONS_VERSION`. The
   official PHP 8.6 images no longer ship PEAR, which the old installer needs for PECL extensions
   (and pear.php.net stopped serving its installer in December 2026); the new one downloads and
-  builds PECL extensions without PEAR. `8.6-frankenphp` and `8.6-www` replace the
-  `docker-php-extension-installer` bundled in the FrankenPHP base image. Pinned GitHub sources in
-  `EXTENSIONS` use its `gh:vendor/repo@ref` syntax.
+  builds PECL extensions without PEAR. FrankenPHP's own images bundle it since 1.14.3, so
+  `8.5-frankenphp` and `8.5-www` use the bundled version, and `8.6-frankenphp` and `8.6-www`
+  replace it with the pinned one. Pinned GitHub sources in `EXTENSIONS` use its
+  `gh:vendor/repo@ref` syntax.
 
 - **`mbstring` is in `EXTENSIONS`:** the official PHP 8.6 images no longer compile it in
   ([docker-library/php#1654](https://github.com/docker-library/php/pull/1654)). It keeps the

@@ -67,7 +67,8 @@ are built from pinned upstream commits.
 `mbstring` is in `EXTENSIONS` because the official PHP 8.6 images no longer compile it in.
 The 8.6 images use `mlocati/install-php-extensions` (pinned `INSTALL_PHP_EXTENSIONS_VERSION`), the PHP
 rewrite of `docker-php-extension-installer`, which builds PECL extensions without PEAR (the 8.6 base
-images don't ship it); pinned GitHub sources use its `gh:vendor/repo@ref` syntax.
+images don't ship it); pinned GitHub sources use its `gh:vendor/repo@ref` syntax. `8.5-frankenphp` and
+`8.5-www` use the unpinned copy of it that the FrankenPHP base images bundle since 1.14.3.
 See the README's "PHP 8.6 images" section.
 
 ## CI/CD

@@ -44,7 +44,7 @@ ENV PHP_INI_SCAN_DIR=":$PHP_INI_DIR/app.conf.d"
 # PHP 8.6 removed internal C APIs (XtOffsetOf, zval_dtor, INI_STR/INT/FLT, ...). Until PECL releases
 # support 8.6: igbinary and imagick are built from pinned upstream commits, and protobuf and grpc
 # are left out because no release compiles on 8.6 yet.
-ENV EXTENSIONS="amqp apcu ast bcmath exif gd gettext gmp gh:igbinary/igbinary@938c05d3eb953663b20f4bcc7ca5b4cafb249b52 gh:Imagick/imagick@55ed2e9fda264395636a2e27e51f31673f5566ab intl mbstring opcache pcntl redis mongodb sockets sysvmsg sysvsem sysvshm uuid xsl zip opentelemetry zstd gh:symfony/php-ext-deepclone@v0.8.14"
+ENV EXTENSIONS="amqp apcu ast bcmath exif gd gettext gmp gh:igbinary/igbinary@938c05d3eb953663b20f4bcc7ca5b4cafb249b52 gh:Imagick/imagick@55ed2e9fda264395636a2e27e51f31673f5566ab intl mbstring opcache pcntl redis mongodb sockets sysvmsg sysvsem sysvshm uuid xsl zip opentelemetry zstd-0.20.0 gh:symfony/php-ext-deepclone@v0.8.14"
 
 WORKDIR /app
 

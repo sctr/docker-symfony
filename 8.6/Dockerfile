@@ -28,9 +28,9 @@ ENV COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_NO_INTERACTION=1 COMPOSER_CACHE_DIR="/tm
 ENV PHP_INI_SCAN_DIR=":$PHP_INI_DIR/app.conf.d"
 
 # PHP 8.6 removed internal C APIs (XtOffsetOf, zval_dtor, INI_STR/INT/FLT, ...). Until PECL releases
-# support 8.6: igbinary and imagick are built from pinned upstream commits, and protobuf and grpc
-# are left out because no release compiles on 8.6 yet.
-ENV EXTENSIONS="amqp apcu ast bcmath exif ffi gd gettext gmp gh:igbinary/igbinary@938c05d3eb953663b20f4bcc7ca5b4cafb249b52 gh:Imagick/imagick@55ed2e9fda264395636a2e27e51f31673f5566ab intl maxminddb mbstring mongodb opcache pcntl pdo_mysql pdo_pgsql redis sockets sysvmsg sysvsem sysvshm uuid xsl zip opentelemetry zstd-0.20.0 gh:symfony/php-ext-deepclone@v0.8.14"
+# support 8.6: igbinary is built from a pinned upstream commit, and protobuf and grpc are left
+# out because no release compiles on 8.6 yet.
+ENV EXTENSIONS="amqp apcu ast bcmath exif ffi gd gettext gmp gh:igbinary/igbinary@938c05d3eb953663b20f4bcc7ca5b4cafb249b52 imagick intl maxminddb mbstring mongodb opcache pcntl pdo_mysql pdo_pgsql redis sockets sysvmsg sysvsem sysvshm uuid xsl zip opentelemetry zstd-0.20.0 gh:symfony/php-ext-deepclone@v0.8.14"
 
 WORKDIR /app
 
@@ -38,7 +38,7 @@ WORKDIR /app
 # install-php-extensions (https://github.com/mlocati/install-php-extensions), the PHP rewrite of
 # docker-php-extension-installer: it builds PECL extensions without PEAR, which the PHP 8.6 base
 # images no longer ship.
-ARG INSTALL_PHP_EXTENSIONS_VERSION=0.14.1
+ARG INSTALL_PHP_EXTENSIONS_VERSION=0.14.3
 ADD --chmod=0755 https://github.com/mlocati/install-php-extensions/releases/download/${INSTALL_PHP_EXTENSIONS_VERSION}/install-php-extensions /usr/local/bin/install-php-extensions
 
 # Install required packages
